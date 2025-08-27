@@ -1,69 +1,52 @@
+import {
+  Folder,
+  House,
+  ShoppingBasket,
+  ShoppingCart,
+  Truck,
+  User,
+} from "lucide-react";
+
 export type SiteConfig = typeof siteConfig;
 
+// const iconSize = 26;
+
 export const siteConfig = {
-  name: "Next.js + HeroUI",
-  description: "Make beautiful websites regardless of your design experience.",
+  name: "Market Manager",
+  description:
+    "Market Manager is a web application that allows users to manage their stocks and track their performance.",
+
   navItems: [
     {
-      label: "Home",
-      href: "/",
-    },
-    {
-      label: "Docs",
-      href: "/docs",
-    },
-    {
-      label: "Pricing",
-      href: "/pricing",
-    },
-    {
-      label: "Blog",
-      href: "/blog",
-    },
-    {
-      label: "About",
-      href: "/about",
-    },
-  ],
-  navMenuItems: [
-    {
-      label: "Profile",
-      href: "/profile",
-    },
-    {
-      label: "Dashboard",
+      label: "Inicio",
       href: "/dashboard",
+      icon: House,
     },
     {
-      label: "Projects",
-      href: "/projects",
+      label: "Productos",
+      href: "/dashboard/products",
+      icon: ShoppingBasket,
     },
     {
-      label: "Team",
-      href: "/team",
+      label: "Ventas",
+      href: "/dashboard/sales",
+      icon: ShoppingCart,
     },
     {
-      label: "Calendar",
-      href: "/calendar",
+      label: "Categorías",
+      href: "/dashboard/categories",
+      icon: Folder,
     },
     {
-      label: "Settings",
-      href: "/settings",
+      label: "Proveedores",
+      href: "/dashboard/suppliers",
+      icon: Truck,
     },
+
     {
-      label: "Help & Feedback",
-      href: "/help-feedback",
-    },
-    {
-      label: "Logout",
-      href: "/logout",
+      label: "Perfil",
+      href: "/dashboard/profile",
+      icon: User,
     },
   ],
-  links: {
-    github: "https://github.com/heroui-inc/heroui",
-    twitter: "https://twitter.com/hero_ui",
-    docs: "https://heroui.com",
-    discord: "https://discord.gg/9b6yyZKmH4",
-    sponsor: "https://patreon.com/jrgarciadev",
-  },
 };

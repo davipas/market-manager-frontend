@@ -1,11 +1,14 @@
 "use client";
 
-import type { ThemeProviderProps } from "next-themes";
+import type {ThemeProviderProps} from "next-themes";
 
 import * as React from "react";
-import { HeroUIProvider } from "@heroui/system";
-import { useRouter } from "next/navigation";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
+import {HeroUIProvider} from "@heroui/system";
+import {useRouter} from "next/navigation";
+import {ThemeProvider as NextThemesProvider} from "next-themes";
+import {QueryClientProvider} from "@tanstack/react-query";
+import {queryClient} from "@/lib";
+import {ToastProvider} from "@heroui/react";
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -20,12 +23,15 @@ declare module "@react-types/shared" {
   }
 }
 
-export function Providers({ children, themeProps }: ProvidersProps) {
+export function Providers({children, themeProps}: ProvidersProps) {
   const router = useRouter();
 
   return (
-    <HeroUIProvider navigate={router.push}>
-      <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
-    </HeroUIProvider>
+    <QueryClientProvider client={queryClient}>
+      <HeroUIProvider navigate={router.push}>
+        <ToastProvider placement="top-right" />
+        <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
+      </HeroUIProvider>
+    </QueryClientProvider>
   );
 }

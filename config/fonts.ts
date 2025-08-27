@@ -1,4 +1,5 @@
-import { Fira_Code as FontMono, Inter as FontSans } from "next/font/google";
+// app/fonts.js o lib/fonts.js (donde tengas definidas las fuentes)
+import {Fira_Code as FontMono, Open_Sans as FontSans} from "next/font/google";
 
 export const fontSans = FontSans({
   subsets: ["latin"],
